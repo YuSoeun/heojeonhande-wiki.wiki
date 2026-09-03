@@ -1,4 +1,12 @@
-# 경찰청 습득물 조회 오픈 API
+# 경찰청 습득물 조회 API
+
+[Home](Home) · ◀ [Dify Workflow 3종](dify-workflows) · [doplin 하네스](doplin-harness) ▶
+
+> [!TIP]
+> 조회는 로그인이 필요한 옛 lost112 화면 대신 공공데이터포털 오픈 API 로 한다.
+> 오퍼레이션 이름을 틀리면 0건이 아니라 별도 오류 코드로 온다.
+> 분류·지역·기간 조회를 먼저 하고 0건이면 물품명 조회를 한 번 더 본다.
+
 
 어제 홍대입구역에서 갈색 안경을 잃어버린 사람의 물건은 경찰청 습득물 시스템에
 등록된다. 지하철 유실물센터에 맡겨진 것도, 공항이나 쇼핑몰에서 주운 것도 같은
@@ -13,6 +21,10 @@
 - 색상어 하나를 키워드로 넣는 이유는 [질의어 생성](query-building)에 있다.
 
 ## 두 서비스
+
+<details>
+<summary>두 서비스 펼치기</summary>
+
 
 경찰청은 습득물 조회를 두 서비스로 나눠 제공한다. 보관 주체가 다르다.
 
@@ -54,7 +66,13 @@
 그런 오퍼레이션은 없다. 키가 없어 부를 수 없는 동안에는 드러나지 않다가
 승인 후 첫 호출에서 나왔다.
 
+</details>
+
 ## 조회 전략
+
+<details>
+<summary>조회 전략 펼치기</summary>
+
 
 **분류·지역·기간 조회를 먼저 하고, 0건이면 물품명 조회를 한 번 더 본다.**
 
@@ -90,7 +108,13 @@
 받은 뒤 `clrNm` 과 게시제목에서 색상어를 찾아 남긴다. `갈색` 은 `브라운(갈)`
 같은 표기에 걸리도록 `색` 을 뗀 형태로도 본다.
 
+</details>
+
 ## 서버측 필터
+
+<details>
+<summary>서버측 필터 펼치기</summary>
+
 
 **날짜와 분류, 지역은 서버가 걸러 주고 색은 안 걸러 준다.** 2026년 8월 30일에
 파라미터를 하나씩 넣어 `totalCount` 변화를 봤다.
@@ -202,7 +226,13 @@
 LCL, LCJ, LCM, LCP, LCR, LCS, LCW 등). 대구·대전·전남·제주가 여기 섞여
 있을 텐데 확인하지 못했다.
 
+</details>
+
 ## 응답 형태
+
+<details>
+<summary>응답 형태 펼치기</summary>
+
 
 **XML 로만 온다.** `_type=json` 을 붙여도 무시하고 `content-type` 은
 `application/xml` 이다. 그래서 `official-search.ts` 의 `call()` 이 JSON 이
@@ -258,7 +288,10 @@ LCL, LCJ, LCM, LCP, LCR, LCS, LCW 등). 대구·대전·전남·제주가 여기
 </OpenAPI_ServiceResponse>
 ```
 
+</details>
+
 ## 인증키
+
 
 키는 `server/.env` 에 둔다. `.gitignore` 로 빠지고, `server/src/api/server.ts`
 가 뜰 때 `process.loadEnvFile` 로 읽는다. 배포 환경에는 파일이 없고 플랫폼이
@@ -285,6 +318,10 @@ POLICE_STATION_LOSTFOUND_SERVICE_KEY=<위와 같은 값>
 트래픽, 활용가이드 hwp 내려받기가 함께 있다.
 
 ## 관측한 응답 시간
+
+<details>
+<summary>관측한 응답 시간 펼치기</summary>
+
 
 2026년 8월 30일에 각 오퍼레이션을 20번씩 불렀다. 이 값으로
 `server/src/sources/budget.ts` 와 [실패 처리](failure-modes)의 예산을
@@ -318,7 +355,10 @@ POLICE_STATION_LOSTFOUND_SERVICE_KEY=<위와 같은 값>
 불려 시간이 더해지지 않아서다. 실제로 두 채널을 함께 돌린 `/search` 응답이
 3.8초(둘 다 1차에서 걸림), 폴백까지 간 경우가 5.4초였다.
 
+</details>
+
 ## 아직 정하지 못한 것
+
 
 - 폴백 조회의 전국 범위. 물품명 조회에는 지역 파라미터가 없어 두 채널 모두
   1차가 0건이면 전국 등록분을 받는다. 어댑터가 날짜창으로만 거르므로 서울에서
@@ -331,6 +371,8 @@ POLICE_STATION_LOSTFOUND_SERVICE_KEY=<위와 같은 값>
   세어 `coverageNote` 로 알린다. `pageNo` 순회는 그것으로 부족해지면 붙인다.
 
 ---
+
+[Home](Home) · ◀ [Dify Workflow 3종](dify-workflows) · [doplin 하네스](doplin-harness) ▶
 
 이 페이지는 저장소의 [`docs/police-lostfound-api.md`](https://github.com/YuSoeun/heojeonhande/blob/main/docs/police-lostfound-api.md) 에서 생성된다.
 위키에서 직접 고치면 다음 동기화에 덮어써지므로 저장소 쪽을 고친다.

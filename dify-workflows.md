@@ -1,5 +1,13 @@
 # Dify Workflow 3종
 
+[Home](Home) · ◀ [질의어 생성](query-building) · [경찰청 습득물 조회 API](police-lostfound-api) ▶
+
+> [!TIP]
+> 백엔드 `POST /search` 는 사람의 문장을 받지 않고 통제 어휘만 받는다.
+> Dify 는 문장을 통제 어휘로 바꾸고, 결과를 다시 문장으로 바꾸는 양 끝만 맡는다.
+> 그 사이 판단 로직은 Dify 가 아니라 코드에 둔다.
+
+
 사용자가 "어제 홍대입구역에서 검정 에어팟 케이스를 잃어버렸어요"라고 적으면,
 백엔드 `POST /search`는 그 문장을 못 받는다. 받는 것은 `category: 'earphones'`,
 `colors: ['black']`, `placeId: 'stn:hongdae-ipgu'`, `lossSite: 'concourse'` 같은
@@ -13,6 +21,7 @@
 정본이다.
 
 ## 세 Workflow가 놓이는 자리
+
 
 ```mermaid
 flowchart LR
@@ -42,6 +51,7 @@ Workflow가 아니라 상위 Chatflow가 한다.
 
 ## 공통 원칙
 
+
 **Dify는 자연어의 양 끝만 맡는다.** 값을 고르고 좁히고 순서를 매기는 일은 전부
 백엔드에 있다. Workflow 안에 결정적 분기를 넣으면 중간 산출물을 밖에서 볼 수 없어
 검증이 막힌다. 세 Workflow는 각각 LLM 노드 한둘과 그 앞뒤의 형변환 노드로만
@@ -60,6 +70,10 @@ Workflow가 아니라 상위 Chatflow가 한다.
 비전 추출이 틀릴 때 억지로 채우면 엉뚱한 물건을 찾는다.
 
 ## Workflow 1: 장소 분류
+
+<details>
+<summary>Workflow 1: 장소 분류 펼치기</summary>
+
 
 ### 하는 일
 
@@ -110,7 +124,13 @@ Workflow가 아니라 상위 Chatflow가 한다.
 좁힌다. 애매하면 더 넓은 쪽인 `train`이 아니라, 사용자에게 "열차 안이었는지 역
 안이었는지"를 한 번 되묻는다. 넓게 잡아 노이즈를 주는 것보다 낫다.
 
+</details>
+
 ## Workflow 2: 정보 추출
+
+<details>
+<summary>Workflow 2: 정보 추출 펼치기</summary>
+
 
 ### 하는 일
 
@@ -172,7 +192,13 @@ Workflow가 아니라 상위 Chatflow가 한다.
 분실 다음 날 역사 통화의 "없다"는 답은 물건이 없다는 뜻이 아니라 아직 역에 도착하지
 않았거나 이미 센터로 넘어갔다는 뜻일 수 있다.
 
+</details>
+
 ## Workflow 3: 응답 포맷
+
+<details>
+<summary>Workflow 3: 응답 포맷 펼치기</summary>
+
 
 ### 하는 일
 
@@ -238,7 +264,10 @@ Workflow가 아니라 상위 Chatflow가 한다.
 네 칸이 모두 비었다는 것은 정보가 없다는 뜻이 아니라 물건이 공식 처리 경로에 들어간
 적이 없다는 정보다.
 
+</details>
+
 ## 도구 연결
+
 
 Dify 콘솔에서 연동 > Swagger API as Tool > Create a Swagger API as Tool에
 [`server/openapi/search-tool.yaml`](https://github.com/YuSoeun/heojeonhande/blob/main/server/openapi/search-tool.yaml) 내용을 붙인다.
@@ -267,12 +296,14 @@ Dify 콘솔에서 연동 > Swagger API as Tool > Create a Swagger API as Tool에
 
 ## 오케스트레이션 Chatflow
 
+
 세 Workflow의 로직을 인라인한 advanced-chat 앱 `lost-item-orchestrator`가
 프론트의 `POST /api/chat` 대상이다. DSL은 [`dify/lost-item-orchestrator.yml`](https://github.com/YuSoeun/heojeonhande/blob/main/dify/lost-item-orchestrator.yml),
 그래프와 왕복 확인 결과는 [`dify/README.md`](https://github.com/YuSoeun/heojeonhande/blob/main/dify/README.md)에 있다. 지금은
 선형이다. 되묻기 루프와 `POST /search` 400 분기(IF/ELSE)는 후속으로 둔다.
 
 ## 아직 정하지 못한 것
+
 
 - 도구 인증. `postSearch`를 공개 주소로 열 때 고정 토큰 헤더인지 Dify 자격 증명
   기능인지.
@@ -284,6 +315,8 @@ Dify 콘솔에서 연동 > Swagger API as Tool > Create a Swagger API as Tool에
 - `lostAt`을 구간으로 받을지 시각 하나로 받을지. 지금 스키마는 시각 하나다.
 
 ---
+
+[Home](Home) · ◀ [질의어 생성](query-building) · [경찰청 습득물 조회 API](police-lostfound-api) ▶
 
 이 페이지는 저장소의 [`docs/dify-workflows.md`](https://github.com/YuSoeun/heojeonhande/blob/main/docs/dify-workflows.md) 에서 생성된다.
 위키에서 직접 고치면 다음 동기화에 덮어써지므로 저장소 쪽을 고친다.

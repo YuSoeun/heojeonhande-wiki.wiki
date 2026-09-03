@@ -1,5 +1,12 @@
 # doplin 하네스
 
+[Home](Home) · ◀ [경찰청 습득물 조회 API](police-lostfound-api) · [작업 기록 2026-09-02](work-log-2026-09-02) ▶
+
+> [!TIP]
+> `tsc`, `eslint`, `node --test`, `contract:check` 가 전부 통과해도 못 잡는 위반이 있다.
+> 별도 저장소의 전용 평가·회귀 도구가 그 자리를 메우며, 이 저장소의 CI 파이프라인과는 따로 돈다.
+
+
 `tsc`, `eslint`, `node --test`, `contract:check`가 전부 초록인 커밋을 하네스가
 빨간불로 잡은 적이 있다. `channels.ts`에 채널 분류 코드를 문자열로 박은 것이
 `arch.hardcoded_registry_ids` 위반이었다. 네 검사 어느 것도 이걸 못 잡는다.
@@ -10,6 +17,7 @@
 쓰면서 부딪힌 마찰을 적는다.
 
 ## 4단 구성
+
 
 검사를 성격이 아니라 무엇이 있어야 돌 수 있는가로 가른다.
 
@@ -25,12 +33,14 @@
 
 ## 판정을 하네스가 갖는 이유
 
+
 이 저장소의 ESLint import 제한은 개발 중 즉시 피드백이 목적이다. 통과와 차단의
 판정은 하네스가 한다. 규칙을 어기는 커밋과 규칙을 끄는 커밋이 같은 PR에 들어올 수
 있기 때문이다. 대상 저장소 안에 판정이 있으면 그 저장소의 PR이 판정을 고칠 수
 있고, 규칙이 사라진 것을 아무도 모른다.
 
 ## 자동 실행
+
 
 `src/sources/**`나 `registry/*.yaml`을 편집하면 PostToolUse 훅
 (`doplin-harness/hooks/check-after-edit.sh`)이 자동으로 돈다. 편집한 파일 경로로
@@ -42,6 +52,7 @@
 훅은 비차단이다. 편집은 이미 끝났고 실패만 알린다.
 
 ## 0단이 잡는 것
+
 
 ### 아키텍처 규칙 (`--arch`)
 
@@ -68,6 +79,7 @@
 
 ## 사례: 채널 코드를 레지스트리로
 
+
 경찰청 API 코드값(안경 `PRZ700`, 서울 `LCA000` 등)을 `channels.ts`의
 `POLICE_QUERY_PROFILE`에 문자열로 넣었더니 `arch.hardcoded_registry_ids`가 7건
 실패로 나왔다. 같은 시점에 `tsc`, `eslint`, `node --test` 154건, `contract:check`는
@@ -88,6 +100,7 @@
 
 ## 마찰과 한계
 
+
 - **`arch.violations`(no-orphans)에 거짓 양성이 있다.** `budget.ts`,
   `shared/contract.ts`, `shared/josa.ts` 등이 import되는데도 고아 모듈로 잡힌다.
   dependency-cruiser가 `.ts` 확장자를 명시한 import를 못 따라가는 것으로 보인다.
@@ -105,6 +118,7 @@
 
 ## 게이트를 수동으로 돌리기
 
+
 훅이 깨졌거나 특정 스코프를 직접 확인하고 싶으면 하네스 디렉터리에서 돌린다.
 
 ```sh
@@ -118,6 +132,8 @@ DOPLIN_TARGET=<이 저장소 또는 워크트리 경로> ./bin/doplin check --re
 보이므로 전체는 `--verbose`나 JSON으로 본다.
 
 ---
+
+[Home](Home) · ◀ [경찰청 습득물 조회 API](police-lostfound-api) · [작업 기록 2026-09-02](work-log-2026-09-02) ▶
 
 이 페이지는 저장소의 [`docs/notes/doplin-harness.md`](https://github.com/YuSoeun/heojeonhande/blob/main/docs/notes/doplin-harness.md) 에서 생성된다.
 위키에서 직접 고치면 다음 동기화에 덮어써지므로 저장소 쪽을 고친다.
