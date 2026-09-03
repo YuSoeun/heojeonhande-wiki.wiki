@@ -296,6 +296,11 @@ Dify 콘솔에서 연동 > Swagger API as Tool > Create a Swagger API as Tool에
 그래프와 왕복 확인 결과는 [`dify/README.md`](https://github.com/YuSoeun/heojeonhande/blob/main/dify/README.md)에 있다. 지금은
 선형이다. 되묻기 루프와 `POST /search` 400 분기(IF/ELSE)는 후속으로 둔다.
 
+리드 문구를 쓰는 LLM 앞에 코드 노드(`code_summarize`)를 하나 끼워 건수를
+미리 계산해 준다. LLM이 `results` 배열을 직접 세면 틀린다(2026-09-03, 실제
+74건을 "총 50건"으로 잘못 셈). 파이썬으로 `outcomes`를 순회해 채널별·합계
+건수 문자열을 만들고, 리드 문구 프롬프트는 그 값을 그대로 쓰게 했다.
+
 ## 아직 정하지 못한 것
 
 - 도구 인증. `postSearch`를 공개 주소로 열 때 고정 토큰 헤더인지 Dify 자격 증명
