@@ -7,7 +7,6 @@
 > Dify 는 문장을 통제 어휘로 바꾸고, 결과를 다시 문장으로 바꾸는 양 끝만 맡는다.
 > 그 사이 판단 로직은 Dify 가 아니라 코드에 둔다.
 
-
 사용자가 "어제 홍대입구역에서 검정 에어팟 케이스를 잃어버렸어요"라고 적으면,
 백엔드 `POST /search`는 그 문장을 못 받는다. 받는 것은 `category: 'earphones'`,
 `colors: ['black']`, `placeId: 'stn:hongdae-ipgu'`, `lossSite: 'concourse'` 같은
@@ -21,7 +20,6 @@
 정본이다.
 
 ## 세 Workflow가 놓이는 자리
-
 
 ```mermaid
 flowchart LR
@@ -51,7 +49,6 @@ Workflow가 아니라 상위 Chatflow가 한다.
 
 ## 공통 원칙
 
-
 **Dify는 자연어의 양 끝만 맡는다.** 값을 고르고 좁히고 순서를 매기는 일은 전부
 백엔드에 있다. Workflow 안에 결정적 분기를 넣으면 중간 산출물을 밖에서 볼 수 없어
 검증이 막힌다. 세 Workflow는 각각 LLM 노드 한둘과 그 앞뒤의 형변환 노드로만
@@ -61,8 +58,10 @@ Workflow가 아니라 상위 Chatflow가 한다.
 내보내지 않고 `colors: ['brown']`, `material: 'acetate'`, `category: 'glasses'`로
 정규화한다. 어휘 밖의 값을 내보내면 `POST /search`가 그 칸을 버리거나 400을 낸다.
 
-**개인정보는 뽑지 않는다.** 전화번호, 실명, 주민번호, 계정 아이디는 추출 대상이
-아니다. 사용자가 적었더라도 `marks`나 `placeDetail`에 섞이지 않게 LLM 프롬프트에서
+> [!WARNING]
+> 개인정보는 뽑지 않는다. 전화번호, 실명, 주민번호, 계정 아이디는 추출 대상이 아니다.
+
+사용자가 적었더라도 `marks`나 `placeDetail`에 섞이지 않게 LLM 프롬프트에서
 명시적으로 제외하고, 출력 스키마에도 자리를 두지 않는다.
 
 **낮은 확신은 되묻지 않고 비운다.** 정보 추출은 칸마다 `confidence`를 매긴다.
@@ -73,7 +72,6 @@ Workflow가 아니라 상위 Chatflow가 한다.
 
 <details>
 <summary>Workflow 1: 장소 분류 펼치기</summary>
-
 
 ### 하는 일
 
@@ -130,7 +128,6 @@ Workflow가 아니라 상위 Chatflow가 한다.
 
 <details>
 <summary>Workflow 2: 정보 추출 펼치기</summary>
-
 
 ### 하는 일
 
@@ -198,7 +195,6 @@ Workflow가 아니라 상위 Chatflow가 한다.
 
 <details>
 <summary>Workflow 3: 응답 포맷 펼치기</summary>
-
 
 ### 하는 일
 
@@ -268,7 +264,6 @@ Workflow가 아니라 상위 Chatflow가 한다.
 
 ## 도구 연결
 
-
 Dify 콘솔에서 연동 > Swagger API as Tool > Create a Swagger API as Tool에
 [`server/openapi/search-tool.yaml`](https://github.com/YuSoeun/heojeonhande/blob/main/server/openapi/search-tool.yaml) 내용을 붙인다.
 경로 세 개가 도구 세 개(`getPlaces`, `postSearch`, `getHealth`)로 잡힌다.
@@ -296,14 +291,12 @@ Dify 콘솔에서 연동 > Swagger API as Tool > Create a Swagger API as Tool에
 
 ## 오케스트레이션 Chatflow
 
-
 세 Workflow의 로직을 인라인한 advanced-chat 앱 `lost-item-orchestrator`가
 프론트의 `POST /api/chat` 대상이다. DSL은 [`dify/lost-item-orchestrator.yml`](https://github.com/YuSoeun/heojeonhande/blob/main/dify/lost-item-orchestrator.yml),
 그래프와 왕복 확인 결과는 [`dify/README.md`](https://github.com/YuSoeun/heojeonhande/blob/main/dify/README.md)에 있다. 지금은
 선형이다. 되묻기 루프와 `POST /search` 400 분기(IF/ELSE)는 후속으로 둔다.
 
 ## 아직 정하지 못한 것
-
 
 - 도구 인증. `postSearch`를 공개 주소로 열 때 고정 토큰 헤더인지 Dify 자격 증명
   기능인지.
