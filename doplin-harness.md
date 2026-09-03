@@ -1,6 +1,6 @@
 # doplin 하네스
 
-[Home](Home) · ◀ [경찰청 습득물 조회 API](police-lostfound-api) · [작업 기록 2026-09-02](work-log-2026-09-02) ▶
+[Home](Home) · ◀ [경찰청 습득물 조회 API](police-lostfound-api) · [작업 기록 2026-09-03](work-log-2026-09-03) ▶
 
 > [!TIP]
 > `tsc`, `eslint`, `node --test`, `contract:check` 가 전부 통과해도 못 잡는 위반이 있다.
@@ -127,7 +127,7 @@ DOPLIN_TARGET=<이 저장소 또는 워크트리 경로> ./bin/doplin check --re
 
 ---
 
-[Home](Home) · ◀ [경찰청 습득물 조회 API](police-lostfound-api) · [작업 기록 2026-09-02](work-log-2026-09-02) ▶
+[Home](Home) · ◀ [경찰청 습득물 조회 API](police-lostfound-api) · [작업 기록 2026-09-03](work-log-2026-09-03) ▶
 
 이 페이지는 저장소의 [`docs/notes/doplin-harness.md`](https://github.com/YuSoeun/heojeonhande/blob/main/docs/notes/doplin-harness.md) 에서 생성된다.
 위키에서 직접 고치면 다음 동기화에 덮어써지므로 저장소 쪽을 고친다.
